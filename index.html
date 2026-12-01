@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10162a">
+<title>The Queen is in office today · for Jess</title>
+<meta name="description" content="Dearest gentle reader, the Queen is in office today, in full royal attire.">
+<meta property="og:title" content="The Queen is in office today">
+<meta property="og:description" content="Dearest gentle reader, in full royal attire. Do let that sink in.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vaibhavbrkn.github.io/queen-in-office/">
+<meta property="og:image" content="https://vaibhavbrkn.github.io/queen-in-office/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Figtree:wght@600;700;800&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<link rel="preload" href="img/queen.webp?v=1" as="image" type="image/webp">
+<style>
+  :root{
+    --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --disp:"Playfair Display", "Iowan Old Style", Georgia, serif;
+    --script:"Pinyon Script", "Snell Roundhand", cursive;
+    --sans:"Figtree", system-ui, -apple-system, Roboto, "Segoe UI", sans-serif;
+    --top:env(safe-area-inset-top, 0px); --bot:env(safe-area-inset-bottom, 0px);
+    --navy:#10162a; --ivory:#f6ecd9; --ivory2:rgba(246,236,217,.82); --gold:#e3c37a; --gold2:#b8914a; --cue:#ffd60a;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; background:var(--navy); overflow:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{ font-family:var(--serif); color:var(--ivory); -webkit-font-smoothing:antialiased; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation; }
+  [hidden]{ display:none !important; }
+
+  #stage{ position:relative; width:100%; height:100vh; height:100dvh; margin:0 auto; overflow:hidden; isolation:isolate; touch-action:none; background:var(--navy); }
+  @media (min-width:600px){
+    body{ display:grid; place-items:center; background:#0b0f1d url(img/queen.webp?v=1) center/cover; }
+    body::before{ content:""; position:fixed; inset:0; background:rgba(11,15,29,.8); backdrop-filter:blur(8px); }
+    #stage{ width:430px; height:min(932px, 100dvh - 32px); border-radius:34px; box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 10px #1b2440; }
+  }
+  #bg{ position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(#121a31, #10162a 45%, #17120e); }
+
+  /* ---------- the portrait ---------- */
+  #art{ position:absolute; z-index:1; left:0; width:100%; overflow:hidden; pointer-events:none;
+    -webkit-mask-image:linear-gradient(transparent, #000 9%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 9%, #000 86%, transparent); }
+  #pic{ display:block; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.1); filter:blur(14px) brightness(.7); transform-origin:46% 30%;
+    transition:opacity 2.2s ease, transform 3.2s cubic-bezier(.2,.7,.2,1), filter 2.6s ease; }
+  #stage.open #pic{ opacity:1; transform:scale(1); filter:none; }
+  #stage.open.live #pic{ animation:drift 28s ease-in-out infinite alternate; }
+  @keyframes drift{ from{ transform:scale(1); } to{ transform:scale(1.06) translateY(-1%); } }
+  /* her aura: a warm light that breathes behind her, and a slow sheen across the painting */
+  #halo{ position:absolute; z-index:2; width:70%; aspect-ratio:1; border-radius:50%; pointer-events:none; mix-blend-mode:screen; opacity:0; transform:translate(-50%,-50%);
+    background:radial-gradient(closest-side, rgba(255,222,150,.42), rgba(255,200,110,.18) 45%, rgba(255,200,110,0)); transition:opacity 2s ease 1s; }
+  #stage.open #halo{ opacity:1; animation:breathe 4.6s ease-in-out 3s infinite; }
+  @keyframes breathe{ 50%{ transform:translate(-50%,-50%) scale(1.14); filter:brightness(1.25); } }
+  #sheen{ position:absolute; z-index:2; inset:0; pointer-events:none; mix-blend-mode:soft-light; opacity:0;
+    background:linear-gradient(105deg, transparent 38%, rgba(255,240,200,.55) 48%, transparent 58%) -120% 0/260% 100% no-repeat; }
+  #stage.live #sheen{ opacity:1; animation:sheen 9s ease-in-out 2s infinite; }
+  @keyframes sheen{ 0%{ background-position:-120% 0; } 45%,100%{ background-position:220% 0; } }
+  #shadeT, #shadeB{ position:absolute; z-index:3; left:0; right:0; pointer-events:none; }
+  #shadeT{ top:0; background:linear-gradient(rgba(14,19,37,.9), rgba(14,19,37,.55) 55%, rgba(14,19,37,0)); }
+  #shadeB{ bottom:0; background:linear-gradient(rgba(16,13,12,0), rgba(16,13,12,.7) 40%, rgba(14,11,10,.94)); }
+  #fx{ position:absolute; inset:0; z-index:4; width:100%; height:100%; pointer-events:none; }
+
+  /* ---------- the words ---------- */
+  .words{ position:absolute; z-index:5; left:0; right:0; padding:0 26px; text-align:center; pointer-events:none; text-shadow:0 2px 14px rgba(8,10,22,.9), 0 0 3px rgba(8,10,22,.7); }
+  #wTop{ top:calc(22px + var(--top)); }
+  #wBot{ bottom:calc(30px + var(--bot)); }
+  .words > *{ opacity:0; transform:translateY(12px); transition:opacity 1.4s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .words > .in{ opacity:1; transform:none; }
+  .dl{ font:700 10.5px/1 var(--sans); letter-spacing:.32em; text-transform:uppercase; color:rgba(227,195,122,.85); }
+  .dl::before, .dl::after{ content:""; display:inline-block; width:22px; height:1px; margin:0 10px; vertical-align:middle; background:rgba(227,195,122,.6); }
+  .kick{ margin-top:14px; font:400 33px/1.15 var(--script); color:var(--gold); }
+  .kick.in{ animation:write 2.2s cubic-bezier(.4,.1,.3,1) both; }
+  @keyframes write{ from{ clip-path:inset(-20% 100% -20% -20%); } to{ clip-path:inset(-20% -20% -20% -20%); } }
+  .head{ margin-top:6px; font:italic 700 35px/1.12 var(--disp); color:#f3d995; text-wrap:balance;
+    background:linear-gradient(100deg, #c9a253 10%, #f3d995 34%, #fff6dc 46%, #f0cf86 58%, #b98f45 90%) 0 0/240% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    text-shadow:none; filter:drop-shadow(0 2px 10px rgba(8,10,22,.95)); }
+  .head.in{ animation:shimmer 7s ease-in-out 1.5s infinite; }
+  @keyframes shimmer{ 0%,100%{ background-position:0 0; } 50%{ background-position:100% 0; } }
+  .sub{ margin-top:6px; font:italic 600 23px/1.2 var(--serif); color:var(--ivory); }
+  .sink{ font:italic 600 25px/1.2 var(--disp); color:var(--gold); }
+  .since{ margin-top:8px; font:italic 500 21px/1.3 var(--serif); color:var(--ivory2); }
+  .since b{ display:block; margin-top:6px; font:800 13px/1 var(--sans); letter-spacing:.34em; color:var(--gold); font-style:normal; }
+
+  /* ---------- buttons on top ---------- */
+  .corner{ position:absolute; z-index:7; top:calc(10px + var(--top)); width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:var(--gold);
+    background:rgba(16,22,42,.55); box-shadow:inset 0 0 0 1.5px rgba(227,195,122,.65), 0 4px 14px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .8s; }
+  #stage.open .corner{ opacity:1; pointer-events:auto; }
+  #bSong{ right:12px; }
+  #bSave{ left:12px; }
+  .corner svg{ width:20px; height:20px; fill:var(--gold); }
+  #bSong .eq{ display:none; gap:3px; align-items:flex-end; height:16px; }
+  #bSong .eq i{ width:3px; height:100%; border-radius:2px; background:var(--gold); transform-origin:bottom; animation:eq .9s ease-in-out infinite; }
+  #bSong .eq i:nth-child(2){ animation-delay:-.3s; } #bSong .eq i:nth-child(3){ animation-delay:-.6s; }
+  @keyframes eq{ 0%,100%{ transform:scaleY(.25); } 50%{ transform:scaleY(1); } }
+  #bSong.on .eq{ display:flex; }
+  #bSong.on svg{ display:none; }
+
+  /* ---------- the cover: a sealed letter from the palace ---------- */
+  #start{ position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:0 30px 70px;
+    background:radial-gradient(90% 60% at 50% 42%, rgba(40,52,92,.55), rgba(16,22,42,0)), linear-gradient(rgba(16,22,42,.86), rgba(12,16,32,.95)), url(img/queen.webp?v=1) 50% 30%/cover;
+    transition:opacity 1.4s ease; }
+  #start.gone{ opacity:0; pointer-events:none; }
+  #start .dl{ opacity:1; }
+  #start .kick{ margin-top:18px; font-size:38px; }
+  #start .ss{ margin-top:8px; font:italic 500 23px/1.35 var(--serif); color:var(--ivory2); }
+  #seal{ position:relative; margin-top:34px; width:112px; height:112px; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 34% 28%, #f6dc9a, #d2a656 50%, #8d6526); box-shadow:0 12px 30px rgba(0,0,0,.5), inset 0 0 0 4px rgba(255,240,200,.5), inset 0 0 0 9px rgba(141,101,38,.5);
+    animation:sealB 2.6s ease-in-out infinite; transition:transform .7s cubic-bezier(.5,0,.3,1.4), opacity .6s; }
+  #seal svg{ width:54px; height:54px; fill:#5a3b10; }
+  @keyframes sealB{ 50%{ transform:scale(1.05); box-shadow:0 14px 34px rgba(0,0,0,.55), 0 0 0 8px rgba(227,195,122,.16), inset 0 0 0 4px rgba(255,240,200,.5), inset 0 0 0 9px rgba(141,101,38,.5); } }
+  #start.gone #seal{ transform:scale(1.6); opacity:0; animation:none; }
+  #start .snd{ margin-top:20px; padding:6px 13px; border-radius:99px; font:700 13px var(--sans); color:var(--ivory2); background:rgba(255,255,255,.08); }
+
+  /* ---------- the song: YouTube's own player, kept under the solid background so not a pixel of it shows.
+     It comes forward only if she taps "Show the ad" during a YouTube ad. ---------- */
+  #tv{ position:absolute; z-index:-1; left:0; top:0; width:200px; height:200px; opacity:0; pointer-events:none; overflow:hidden; background:#000; }
+  #tv.show{ z-index:50; left:50%; top:50%; transform:translate(-50%,-50%); width:300px; height:200px; opacity:1; pointer-events:auto; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.55); }
+  #tv iframe, #tv #yt{ display:block; width:100%; height:100%; border:0; outline:0; }
+  #adNote{ position:absolute; z-index:8; left:14px; right:14px; top:calc(62px + var(--top)); display:none; align-items:center; gap:10px; padding:10px 10px 10px 16px; border-radius:18px;
+    background:rgba(246,236,217,.97); box-shadow:0 10px 30px rgba(0,0,0,.4); font:600 13.5px/1.35 var(--sans); color:var(--navy); }
+  #adNote.on{ display:flex; }
+  #adNote span{ flex:1; }
+  #adNote button{ flex:none; padding:9px 14px; border-radius:99px; background:var(--navy); color:var(--ivory); font:800 13.5px var(--sans); }
+  #ytOut{ position:absolute; z-index:7; left:50%; top:calc(64px + var(--top)); transform:translateX(-50%); display:none; white-space:nowrap;
+    padding:10px 16px; border-radius:99px; background:var(--ivory); color:var(--navy); font:800 14px var(--sans); text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,.4); }
+  #ytOut.on{ display:block; }
+
+  /* ---------- coach, toast ---------- */
+  #coach{ position:absolute; z-index:95; left:0; top:0; display:flex; flex-direction:column; align-items:center; pointer-events:none;
+    opacity:0; visibility:hidden; transition:opacity .25s, visibility 0s linear .25s; }
+  #coach.on{ opacity:1; visibility:visible; transition:opacity .25s; }
+  #coach.above{ flex-direction:column-reverse; }
+  #coachHand{ height:38px; font-size:32px; line-height:38px; filter:drop-shadow(0 3px 5px rgba(0,0,0,.45)); animation:chU .9s ease-in-out infinite; }
+  #coach.above #coachHand{ animation-name:chD; }
+  #coachLbl{ padding:9px 16px; border-radius:99px; background:var(--cue); color:#1d1600; font:800 15px/1.25 var(--sans); white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.35), 0 0 0 2px #1d1600; }
+  @keyframes chU{ 50%{ transform:translateY(-7px); } }
+  @keyframes chD{ 50%{ transform:translateY(7px); } }
+  #toast{ position:absolute; z-index:99; left:50%; top:calc(66px + var(--top)); width:max-content; max-width:88%; padding:11px 17px; border-radius:17px;
+    background:rgba(246,236,217,.96); color:var(--navy); font:700 14.5px/1.4 var(--sans); text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35);
+    opacity:0; transform:translate(-50%,-14px); pointer-events:none; transition:opacity .3s, transform .4s cubic-bezier(.2,.9,.3,1.25); }
+  #toast.on{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- in-app browser ---------- */
+  #escape{ position:absolute; inset:0; z-index:200; display:grid; place-items:center; padding:calc(30px + var(--top)) 28px calc(30px + var(--bot)); background:var(--navy); text-align:center; }
+  .ebox{ display:flex; flex-direction:column; align-items:center; max-width:330px; }
+  .ebox .logo{ font-size:54px; }
+  .e1{ margin-top:12px; font:800 12.5px var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+  .e2{ margin-top:10px; font:600 21px/1.4 var(--sans); text-wrap:balance; }
+  .ebtn{ margin-top:24px; padding:15px 30px; border-radius:99px; background:var(--gold); color:var(--navy); font:800 16px var(--sans); text-decoration:none; white-space:nowrap; }
+  .e3{ margin-top:18px; font:500 13.5px/1.5 var(--sans); color:rgba(246,236,217,.65); text-wrap:balance; }
+  .e3 b{ color:var(--ivory); }
+  #eStay{ margin-top:18px; padding:10px 14px; font:700 13.5px var(--sans); color:rgba(246,236,217,.65); text-decoration:underline; text-underline-offset:4px; }
+
+  @media (max-height:700px){
+    .kick{ font-size:29px; margin-top:10px; } .head{ font-size:30px; } .sub{ font-size:20px; } .sink{ font-size:22px; } .since{ font-size:19px; }
+    #wTop{ top:calc(16px + var(--top)); } #wBot{ bottom:calc(20px + var(--bot)); }
+    #start .kick{ font-size:33px; } #seal{ margin-top:26px; width:100px; height:100px; }
+  }
+  @media (prefers-reduced-motion:reduce){ #stage.open.live #pic, #stage.open #halo, #stage.live #sheen{ animation:none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="art"><img id="pic" src="img/queen.webp?v=1" alt="Jess, in royal attire, at her desk" decoding="async"></div>
+  <div id="halo"></div>
+  <div id="sheen"></div>
+  <div id="shadeT"></div>
+  <div id="shadeB"></div>
+  <canvas id="fx"></canvas>
+
+  <div class="words" id="wTop">
+    <p class="dl">Tuesday · 1 December 2026</p>
+    <p class="kick">Dearest gentle reader,</p>
+    <h1 class="head">The Queen is in office today,</h1>
+    <p class="sub">in full royal attire.</p>
+  </div>
+  <div class="words" id="wBot">
+    <p class="sink">Do let that sink in.</p>
+    <p class="since">Ruling hearts, and the world, <b>since 8 · 8 · 2001</b></p>
+  </div>
+
+  <button class="corner" id="bSave" type="button" aria-label="Save as a wallpaper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg></button>
+  <button class="corner" id="bSong" type="button" aria-label="Play or pause the music"><span class="eq"><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+
+  <div id="tv"><div id="yt"></div></div>
+  <div id="adNote" class="layer"><span>A YouTube ad plays first. The music starts right after it.</span><button id="bAd" type="button">Show the ad</button></div>
+  <a id="ytOut" href="https://www.youtube.com/watch?v=SVzfMk2NkG8" target="_blank" rel="noopener">Play the music on YouTube ↗</a>
+
+  <div id="start">
+    <p class="dl">Tuesday · 1 December 2026</p>
+    <p class="kick">Dearest gentle reader,</p>
+    <p class="ss">news from the palace,<br>sealed for Jess.</p>
+    <p class="snd">🔊 Turn the sound on</p>
+    <button id="seal" type="button" aria-label="Break the seal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22l12 10 12-18 12 18 12-10-5 26H13zM13 52h38v5H13z"/><circle cx="8" cy="20" r="4"/><circle cx="32" cy="11" r="4"/><circle cx="56" cy="20" r="4"/></svg></button>
+  </div>
+
+  <div id="coach" aria-hidden="true"><span id="coachHand">👆</span><span id="coachLbl"></span></div>
+  <div id="toast"></div>
+
+  <div id="escape" hidden class="layer">
+    <div class="ebox">
+      <div class="logo">👑</div>
+      <p class="e1">One moment</p>
+      <p class="e2">This one plays music, so it’s best in <span id="eWhere">your browser</span>.</p>
+      <a class="ebtn" id="eOut" href="#">Open in browser ›</a>
+      <p class="e3" id="eIos">If nothing happens, tap <b>•••</b> at the top right, then <b>Open in external browser</b>.</p>
+      <button id="eStay" type="button">Continue here instead</button>
+    </div>
+  </div>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
